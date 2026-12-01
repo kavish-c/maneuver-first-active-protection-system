@@ -1,0 +1,1154 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x105FF3F870F3C583",
+      "device": "xc7s50csga324-1",
+      "name": "aps_pipeline_bd",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2018.3",
+      "validated": "true"
+    },
+    "design_tree": {
+      "clk_wiz_0": "",
+      "proc_sys_reset_0": "",
+      "div_gen_0": "",
+      "escape_check_0": "",
+      "reaction_engine_0": "",
+      "splash_lookup_0": "",
+      "vehicle_velocity_sim_0": "",
+      "dividend_concat_0": "",
+      "tti_register_0": "",
+      "uart_rx_0": "",
+      "uart_tx_0": "",
+      "class_hold_0": "",
+      "pc_tx_sequencer_0": "",
+      "rx_sequencer_0": "",
+      "fusion_classifier_0": "",
+      "reaction_timer_0": ""
+    },
+    "ports": {
+      "ext_reset": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "default"
+          }
+        }
+      },
+      "clk_reset": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_HIGH"
+          }
+        }
+      },
+      "sys_clk": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "aps_pipeline_bd_sys_clk",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.000",
+            "value_src": "default"
+          }
+        }
+      },
+      "speed_sel": {
+        "direction": "I",
+        "left": "1",
+        "right": "0"
+      },
+      "rx_uart": {
+        "direction": "I"
+      },
+      "tx_final": {
+        "direction": "O"
+      }
+    },
+    "components": {
+      "clk_wiz_0": {
+        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
+        "xci_name": "aps_pipeline_bd_clk_wiz_0_0"
+      },
+      "proc_sys_reset_0": {
+        "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
+        "xci_name": "aps_pipeline_bd_proc_sys_reset_0_0"
+      },
+      "div_gen_0": {
+        "vlnv": "xilinx.com:ip:div_gen:5.1",
+        "xci_name": "aps_pipeline_bd_div_gen_0_0",
+        "parameters": {
+          "dividend_and_quotient_width": {
+            "value": "48"
+          },
+          "divisor_width": {
+            "value": "32"
+          },
+          "fractional_width": {
+            "value": "32"
+          },
+          "latency": {
+            "value": "52"
+          },
+          "remainder_type": {
+            "value": "Remainder"
+          }
+        }
+      },
+      "escape_check_0": {
+        "vlnv": "xilinx.com:module_ref:escape_check:1.0",
+        "xci_name": "aps_pipeline_bd_escape_check_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "escape_check",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "vehicle_velocity": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "tti_word": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "splash_radius_m": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "tti_valid": {
+            "direction": "I"
+          },
+          "escape_feasible": {
+            "direction": "O"
+          },
+          "escape_distance": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "escape_valid": {
+            "direction": "O"
+          }
+        }
+      },
+      "reaction_engine_0": {
+        "vlnv": "xilinx.com:module_ref:reaction_engine:1.0",
+        "xci_name": "aps_pipeline_bd_reaction_engine_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "reaction_engine",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "threat_class": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "is_guided": {
+            "direction": "I"
+          },
+          "escape_feasible": {
+            "direction": "I"
+          },
+          "escape_valid": {
+            "direction": "I"
+          },
+          "measure": {
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "decision_valid": {
+            "direction": "O"
+          }
+        }
+      },
+      "splash_lookup_0": {
+        "vlnv": "xilinx.com:module_ref:splash_lookup:1.0",
+        "xci_name": "aps_pipeline_bd_splash_lookup_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "splash_lookup",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "threat_class": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "splash_radius_m": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "vehicle_velocity_sim_0": {
+        "vlnv": "xilinx.com:module_ref:vehicle_velocity_sim:1.0",
+        "xci_name": "aps_pipeline_bd_vehicle_velocity_sim_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "vehicle_velocity_sim",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "speed_sel": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "vehicle_velocity": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "dividend_concat_0": {
+        "vlnv": "xilinx.com:module_ref:dividend_concat:1.0",
+        "xci_name": "aps_pipeline_bd_dividend_concat_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "dividend_concat",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "range_word": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "dividend_out": {
+            "direction": "O",
+            "left": "47",
+            "right": "0"
+          }
+        }
+      },
+      "tti_register_0": {
+        "vlnv": "xilinx.com:module_ref:tti_register:1.0",
+        "xci_name": "aps_pipeline_bd_tti_register_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "tti_register",
+          "boundary_crc": "0x0"
+        },
+        "interface_ports": {
+          "dout": {
+            "mode": "Slave",
+            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "HAS_TKEEP": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TLAST": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TREADY": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TSTRB": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "TDATA_NUM_BYTES": {
+                "value": "10",
+                "value_src": "constant"
+              },
+              "TDEST_WIDTH": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "TID_WIDTH": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "TUSER_WIDTH": {
+                "value": "0",
+                "value_src": "constant"
+              }
+            },
+            "port_maps": {
+              "TDATA": {
+                "physical_name": "dout_tdata",
+                "direction": "I",
+                "left": "79",
+                "right": "0"
+              },
+              "TVALID": {
+                "physical_name": "dout_tvalid",
+                "direction": "I"
+              }
+            }
+          }
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "dout",
+                "value_src": "constant"
+              },
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "tti_word": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "tti_valid": {
+            "direction": "O"
+          }
+        }
+      },
+      "uart_rx_0": {
+        "vlnv": "xilinx.com:module_ref:uart_rx:1.0",
+        "xci_name": "aps_pipeline_bd_uart_rx_0_0",
+        "parameters": {
+          "BAUD_RATE": {
+            "value": "921600"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "uart_rx",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "rx": {
+            "direction": "I"
+          },
+          "data_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "data_ready": {
+            "direction": "O"
+          }
+        }
+      },
+      "uart_tx_0": {
+        "vlnv": "xilinx.com:module_ref:uart_tx:1.0",
+        "xci_name": "aps_pipeline_bd_uart_tx_0_0",
+        "parameters": {
+          "BAUD_RATE": {
+            "value": "921600"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "uart_tx",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "data_in": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "start": {
+            "direction": "I"
+          },
+          "tx": {
+            "direction": "O"
+          },
+          "busy": {
+            "direction": "O"
+          }
+        }
+      },
+      "class_hold_0": {
+        "vlnv": "xilinx.com:module_ref:class_hold:1.0",
+        "xci_name": "aps_pipeline_bd_class_hold_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "class_hold",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "threat_class_in": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "capture": {
+            "direction": "I"
+          },
+          "threat_class_held": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          }
+        }
+      },
+      "pc_tx_sequencer_0": {
+        "vlnv": "xilinx.com:module_ref:pc_tx_sequencer:1.0",
+        "xci_name": "aps_pipeline_bd_pc_tx_sequencer_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "pc_tx_sequencer",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "trigger": {
+            "direction": "I"
+          },
+          "uart_busy": {
+            "direction": "I"
+          },
+          "range_in": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "velocity_in": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "threat_class_in": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "tti_in": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "splash_radius_in": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "vehicle_velocity_in": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "measure_in": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "escape_distance_in": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "reaction_cycles_in": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "data_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "start": {
+            "direction": "O"
+          }
+        }
+      },
+      "rx_sequencer_0": {
+        "vlnv": "xilinx.com:module_ref:rx_sequencer:1.0",
+        "xci_name": "aps_pipeline_bd_rx_sequencer_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "rx_sequencer",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "rx_data": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "rx_data_ready": {
+            "direction": "I"
+          },
+          "range_word": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "velocity_word": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "status_word": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "triplet_ready": {
+            "direction": "O"
+          }
+        }
+      },
+      "fusion_classifier_0": {
+        "vlnv": "xilinx.com:module_ref:fusion_classifier:1.0",
+        "xci_name": "aps_pipeline_bd_fusion_classifier_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "fusion_classifier",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "velocity_word": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "status_word": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "triplet_ready": {
+            "direction": "I"
+          },
+          "threat_class": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "is_guided": {
+            "direction": "O"
+          },
+          "class_valid": {
+            "direction": "O"
+          }
+        }
+      },
+      "reaction_timer_0": {
+        "vlnv": "xilinx.com:module_ref:reaction_timer:1.0",
+        "xci_name": "aps_pipeline_bd_reaction_timer_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "reaction_timer",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "triplet_ready": {
+            "direction": "I"
+          },
+          "decision_valid": {
+            "direction": "I"
+          },
+          "reaction_cycles": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      }
+    },
+    "nets": {
+      "clk_wiz_0_clk_out1": {
+        "ports": [
+          "clk_wiz_0/clk_out1",
+          "proc_sys_reset_0/slowest_sync_clk",
+          "div_gen_0/aclk",
+          "escape_check_0/clk",
+          "reaction_engine_0/clk",
+          "tti_register_0/clk",
+          "uart_rx_0/clk",
+          "uart_tx_0/clk",
+          "class_hold_0/clk",
+          "pc_tx_sequencer_0/clk",
+          "rx_sequencer_0/clk",
+          "fusion_classifier_0/clk",
+          "reaction_timer_0/clk"
+        ]
+      },
+      "clk_wiz_0_locked": {
+        "ports": [
+          "clk_wiz_0/locked",
+          "proc_sys_reset_0/dcm_locked"
+        ]
+      },
+      "ext_reset_1": {
+        "ports": [
+          "ext_reset",
+          "proc_sys_reset_0/ext_reset_in"
+        ]
+      },
+      "clk_reset_1": {
+        "ports": [
+          "clk_reset",
+          "clk_wiz_0/reset"
+        ]
+      },
+      "sys_clk_1": {
+        "ports": [
+          "sys_clk",
+          "clk_wiz_0/clk_in1"
+        ]
+      },
+      "proc_sys_reset_0_mb_reset": {
+        "ports": [
+          "proc_sys_reset_0/mb_reset",
+          "escape_check_0/reset",
+          "reaction_engine_0/reset",
+          "tti_register_0/reset",
+          "uart_rx_0/reset",
+          "uart_tx_0/reset",
+          "class_hold_0/reset",
+          "pc_tx_sequencer_0/reset",
+          "rx_sequencer_0/reset",
+          "fusion_classifier_0/reset",
+          "reaction_timer_0/reset"
+        ]
+      },
+      "tti_calc_0_tti_word": {
+        "ports": [
+          "tti_register_0/tti_word",
+          "escape_check_0/tti_word",
+          "pc_tx_sequencer_0/tti_in"
+        ]
+      },
+      "splash_lookup_0_splash_radius_m": {
+        "ports": [
+          "splash_lookup_0/splash_radius_m",
+          "escape_check_0/splash_radius_m",
+          "pc_tx_sequencer_0/splash_radius_in"
+        ]
+      },
+      "fusion_classifier_0_is_guided": {
+        "ports": [
+          "fusion_classifier_0/is_guided",
+          "reaction_engine_0/is_guided"
+        ]
+      },
+      "rx_sequencer_0_velocity_word": {
+        "ports": [
+          "rx_sequencer_0/velocity_word",
+          "div_gen_0/s_axis_divisor_tdata",
+          "pc_tx_sequencer_0/velocity_in",
+          "fusion_classifier_0/velocity_word"
+        ]
+      },
+      "rx_sequencer_0_status_word": {
+        "ports": [
+          "rx_sequencer_0/status_word",
+          "fusion_classifier_0/status_word"
+        ]
+      },
+      "rx_sequencer_0_triplet_ready": {
+        "ports": [
+          "rx_sequencer_0/triplet_ready",
+          "div_gen_0/s_axis_divisor_tvalid",
+          "div_gen_0/s_axis_dividend_tvalid",
+          "fusion_classifier_0/triplet_ready",
+          "reaction_timer_0/triplet_ready"
+        ]
+      },
+      "vehicle_velocity_sim_0_vehicle_velocity": {
+        "ports": [
+          "vehicle_velocity_sim_0/vehicle_velocity",
+          "escape_check_0/vehicle_velocity",
+          "pc_tx_sequencer_0/vehicle_velocity_in"
+        ]
+      },
+      "escape_check_0_escape_feasible": {
+        "ports": [
+          "escape_check_0/escape_feasible",
+          "reaction_engine_0/escape_feasible"
+        ]
+      },
+      "escape_check_0_escape_valid": {
+        "ports": [
+          "escape_check_0/escape_valid",
+          "reaction_engine_0/escape_valid"
+        ]
+      },
+      "rx_sequencer_0_range_word": {
+        "ports": [
+          "rx_sequencer_0/range_word",
+          "dividend_concat_0/range_word",
+          "pc_tx_sequencer_0/range_in"
+        ]
+      },
+      "dividend_concat_0_dividend_out": {
+        "ports": [
+          "dividend_concat_0/dividend_out",
+          "div_gen_0/s_axis_dividend_tdata"
+        ]
+      },
+      "div_gen_0_m_axis_dout_tdata": {
+        "ports": [
+          "div_gen_0/m_axis_dout_tdata",
+          "tti_register_0/dout_tdata"
+        ]
+      },
+      "div_gen_0_m_axis_dout_tvalid": {
+        "ports": [
+          "div_gen_0/m_axis_dout_tvalid",
+          "tti_register_0/dout_tvalid"
+        ]
+      },
+      "speed_sel_1": {
+        "ports": [
+          "speed_sel",
+          "vehicle_velocity_sim_0/speed_sel"
+        ]
+      },
+      "rx_uart_1": {
+        "ports": [
+          "rx_uart",
+          "uart_rx_0/rx"
+        ]
+      },
+      "uart_tx_0_tx": {
+        "ports": [
+          "uart_tx_0/tx",
+          "tx_final"
+        ]
+      },
+      "uart_rx_0_data_out": {
+        "ports": [
+          "uart_rx_0/data_out",
+          "rx_sequencer_0/rx_data"
+        ]
+      },
+      "uart_rx_0_data_ready": {
+        "ports": [
+          "uart_rx_0/data_ready",
+          "rx_sequencer_0/rx_data_ready"
+        ]
+      },
+      "reaction_engine_0_decision_valid": {
+        "ports": [
+          "reaction_engine_0/decision_valid",
+          "pc_tx_sequencer_0/trigger",
+          "reaction_timer_0/decision_valid"
+        ]
+      },
+      "fusion_classifier_0_class_valid": {
+        "ports": [
+          "fusion_classifier_0/class_valid",
+          "class_hold_0/capture"
+        ]
+      },
+      "fusion_classifier_0_threat_class": {
+        "ports": [
+          "fusion_classifier_0/threat_class",
+          "class_hold_0/threat_class_in"
+        ]
+      },
+      "class_hold_0_threat_class_held": {
+        "ports": [
+          "class_hold_0/threat_class_held",
+          "reaction_engine_0/threat_class",
+          "splash_lookup_0/threat_class",
+          "pc_tx_sequencer_0/threat_class_in"
+        ]
+      },
+      "reaction_timer_0_reaction_cycles": {
+        "ports": [
+          "reaction_timer_0/reaction_cycles",
+          "pc_tx_sequencer_0/reaction_cycles_in"
+        ]
+      },
+      "escape_check_0_escape_distance": {
+        "ports": [
+          "escape_check_0/escape_distance",
+          "pc_tx_sequencer_0/escape_distance_in"
+        ]
+      },
+      "reaction_engine_0_measure": {
+        "ports": [
+          "reaction_engine_0/measure",
+          "pc_tx_sequencer_0/measure_in"
+        ]
+      },
+      "pc_tx_sequencer_0_data_out": {
+        "ports": [
+          "pc_tx_sequencer_0/data_out",
+          "uart_tx_0/data_in"
+        ]
+      },
+      "uart_tx_0_busy": {
+        "ports": [
+          "uart_tx_0/busy",
+          "pc_tx_sequencer_0/uart_busy"
+        ]
+      },
+      "pc_tx_sequencer_0_start": {
+        "ports": [
+          "pc_tx_sequencer_0/start",
+          "uart_tx_0/start"
+        ]
+      },
+      "Net": {
+        "ports": [
+          "tti_register_0/tti_valid",
+          "escape_check_0/tti_valid"
+        ]
+      }
+    }
+  }
+}

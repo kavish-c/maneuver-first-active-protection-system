@@ -1,0 +1,34 @@
+# Vivado generated files
+*.jou
+*.log
+*.str
+*.wdb
+*.dcp
+*.bit
+*.bin
+*.ltx
+*.rpt
+*.pb
+*.cache/
+*.runs/
+*.hw/
+*.sim/
+*.ip_user_files/
+
+# MATLAB generated files
+*.asv
+*.m~
+slprj/
+codegen/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Vivado generated IP outputs
+*.dcp
+*_sim_netlist.v
+*_sim_netlist.vhdl
+*_stub.v
+*_stub.vhdl

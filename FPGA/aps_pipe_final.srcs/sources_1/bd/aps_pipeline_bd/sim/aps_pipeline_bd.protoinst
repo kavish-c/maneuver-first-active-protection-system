@@ -1,0 +1,9 @@
+{
+	"version": "1.0",
+	"modules": {
+		"aps_pipeline_bd": {
+			"proto_instances": {
+			}
+		}
+	}
+}

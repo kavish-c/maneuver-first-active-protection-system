@@ -1,0 +1,65 @@
+{
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 6.8.11  2018-08-07 bk=1.4403 VDI=40 GEI=35 GUI=JA:9.0 non-TLS
+#  -string -flagsOSRD
+preplace port sys_clk -pg 1 -y 490 -defaultsOSRD
+preplace port rx_uart -pg 1 -y 540 -defaultsOSRD
+preplace port tx_final -pg 1 -y 360 -defaultsOSRD
+preplace port ext_reset -pg 1 -y 400 -defaultsOSRD
+preplace port clk_reset -pg 1 -y 460 -defaultsOSRD
+preplace portBus speed_sel -pg 1 -y 330 -defaultsOSRD
+preplace inst rx_sequencer_0 -pg 1 -lvl 4 -y 490 -defaultsOSRD
+preplace inst fusion_classifier_0 -pg 1 -lvl 5 -y 480 -defaultsOSRD
+preplace inst vehicle_velocity_sim_0 -pg 1 -lvl 7 -y 330 -defaultsOSRD
+preplace inst div_gen_0 -pg 1 -lvl 6 -y 120 -defaultsOSRD
+preplace inst reaction_timer_0 -pg 1 -lvl 10 -y 400 -defaultsOSRD
+preplace inst proc_sys_reset_0 -pg 1 -lvl 2 -y 440 -defaultsOSRD
+preplace inst reaction_engine_0 -pg 1 -lvl 9 -y 370 -defaultsOSRD
+preplace inst pc_tx_sequencer_0 -pg 1 -lvl 11 -y 460 -defaultsOSRD
+preplace inst dividend_concat_0 -pg 1 -lvl 5 -y 140 -defaultsOSRD
+preplace inst uart_tx_0 -pg 1 -lvl 12 -y 370 -defaultsOSRD
+preplace inst uart_rx_0 -pg 1 -lvl 3 -y 510 -defaultsOSRD
+preplace inst class_hold_0 -pg 1 -lvl 6 -y 450 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 1 -y 470 -defaultsOSRD
+preplace inst splash_lookup_0 -pg 1 -lvl 7 -y 430 -defaultsOSRD
+preplace inst escape_check_0 -pg 1 -lvl 8 -y 370 -defaultsOSRD
+preplace inst tti_register_0 -pg 1 -lvl 7 -y 140 -defaultsOSRD
+preplace netloc escape_check_0_escape_distance 1 8 3 2850 560 NJ 560 NJ
+preplace netloc uart_tx_0_busy 1 10 3 3690 260 NJ 260 4320
+preplace netloc div_gen_0_m_axis_dout_tvalid 1 6 1 N
+preplace netloc clk_wiz_0_locked 1 1 1 N
+preplace netloc fusion_classifier_0_class_valid 1 5 1 1560
+preplace netloc pc_tx_sequencer_0_start 1 11 1 4080
+preplace netloc vehicle_velocity_sim_0_vehicle_velocity 1 7 4 2400 520 NJ 520 3240J 530 3700J
+preplace netloc proc_sys_reset_0_mb_reset 1 2 10 570 410 830 390 1170 370 1570 360 2030 490 2410 490 2880 490 3270 490 3620 270 4080
+preplace netloc sys_clk_1 1 0 1 20J
+preplace netloc class_hold_0_threat_class_held 1 6 5 2040 500 NJ 500 2890 500 NJ 500 3660J
+preplace netloc escape_check_0_escape_valid 1 8 1 2870
+preplace netloc clk_reset_1 1 0 1 NJ
+preplace netloc uart_rx_0_data_out 1 3 1 N
+preplace netloc rx_uart_1 1 0 3 NJ 540 NJ 540 580J
+preplace netloc speed_sel_1 1 0 7 NJ 330 NJ 330 NJ 330 NJ 330 NJ 330 NJ 330 NJ
+preplace netloc dividend_concat_0_dividend_out 1 5 1 NJ
+preplace netloc rx_sequencer_0_status_word 1 4 1 N
+preplace netloc fusion_classifier_0_threat_class 1 5 1 N
+preplace netloc uart_tx_0_tx 1 12 1 N
+preplace netloc escape_check_0_escape_feasible 1 8 1 2900
+preplace netloc pc_tx_sequencer_0_data_out 1 11 1 4070
+preplace netloc reaction_timer_0_reaction_cycles 1 10 1 3670
+preplace netloc uart_rx_0_data_ready 1 3 1 N
+preplace netloc ext_reset_1 1 0 2 NJ 400 220J
+preplace netloc clk_wiz_0_clk_out1 1 1 11 230 340 580 400 820 400 1180 380 1560 240 2020 240 2420 480 2840 480 3280 510 3640 280 4070
+preplace netloc div_gen_0_m_axis_dout_tdata 1 6 1 N
+preplace netloc rx_sequencer_0_range_word 1 4 7 1160 600 NJ 600 NJ 600 NJ 600 NJ 600 NJ 600 3680J
+preplace netloc fusion_classifier_0_is_guided 1 5 4 1530J 540 NJ 540 NJ 540 2860
+preplace netloc Net 1 7 1 2450
+preplace netloc reaction_engine_0_measure 1 9 2 3250 540 NJ
+preplace netloc reaction_engine_0_decision_valid 1 9 2 3260 520 3650J
+preplace netloc rx_sequencer_0_velocity_word 1 4 7 1150 590 1550 580 NJ 580 NJ 580 NJ 580 NJ 580 3630J
+preplace netloc rx_sequencer_0_triplet_ready 1 4 6 1140 580 1540 550 NJ 550 NJ 550 2890J 530 3230J
+preplace netloc splash_lookup_0_splash_radius_m 1 7 4 2440 570 NJ 570 NJ 570 3710J
+preplace netloc tti_calc_0_tti_word 1 7 4 2430 530 2840J 550 NJ 550 3690
+levelinfo -pg 1 0 120 400 700 990 1370 1810 2230 2660 3080 3460 3900 4210 4350 -top 0 -bot 640
+"
+}
+0
